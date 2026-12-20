@@ -1,15 +1,62 @@
 
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.io.*;
 
 public class StudentTaskManager {
+
+    static ArrayList<String> tasks = new ArrayList<>();
+    static ArrayList<Boolean> completed = new ArrayList<>();
+
+    static final String FILE_NAME = "tasks.txt";
+
+    // Load saved tasks
+    public static void loadTasks() {
+
+        try (BufferedReader reader =
+                new BufferedReader(new FileReader(FILE_NAME))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split("\\|", 2);
+
+                if (parts.length == 2) {
+                    tasks.add(parts[0]);
+                    completed.add(Boolean.parseBoolean(parts[1]));
+                }
+            }
+
+        } catch (FileNotFoundException e) {
+            System.out.println("No previous tasks found.");
+        } catch (IOException e) {
+            System.out.println("Error loading tasks.");
+        }
+    }
+
+    // Save tasks
+    public static void saveTasks() {
+
+        try (BufferedWriter writer =
+                new BufferedWriter(new FileWriter(FILE_NAME))) {
+
+            for (int i = 0; i < tasks.size(); i++) {
+
+                writer.write(tasks.get(i) + "|" + completed.get(i));
+                writer.newLine();
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error saving tasks.");
+        }
+    }
 
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
 
-        ArrayList<String> tasks = new ArrayList<>();
-        ArrayList<Boolean> completed = new ArrayList<>();
+        loadTasks();
 
         while (true) {
 
@@ -21,6 +68,7 @@ public class StudentTaskManager {
             System.out.println("5. Exit");
 
             System.out.print("Enter your choice: ");
+
             int choice = sc.nextInt();
             sc.nextLine();
 
@@ -32,6 +80,8 @@ public class StudentTaskManager {
 
                     tasks.add(task);
                     completed.add(false);
+
+                    saveTasks();
 
                     System.out.println("Task added successfully!");
                     break;
@@ -59,11 +109,12 @@ public class StudentTaskManager {
                     int completeNumber = sc.nextInt();
 
                     if (completeNumber >= 1 &&
-                        completeNumber <= tasks.size()) {
+                            completeNumber <= tasks.size()) {
 
                         completed.set(completeNumber - 1, true);
-                        System.out.println("Task marked as completed!");
+                        saveTasks();
 
+                        System.out.println("Task completed!");
                     } else {
                         System.out.println("Invalid task number!");
                     }
@@ -74,20 +125,22 @@ public class StudentTaskManager {
                     int deleteNumber = sc.nextInt();
 
                     if (deleteNumber >= 1 &&
-                        deleteNumber <= tasks.size()) {
+                            deleteNumber <= tasks.size()) {
 
                         tasks.remove(deleteNumber - 1);
                         completed.remove(deleteNumber - 1);
 
-                        System.out.println("Task deleted successfully!");
+                        saveTasks();
 
+                        System.out.println("Task deleted!");
                     } else {
                         System.out.println("Invalid task number!");
                     }
                     break;
 
                 case 5:
-                    System.out.println("Thank you for using the application!");
+                    saveTasks();
+                    System.out.println("Goodbye!");
                     sc.close();
                     return;
 
