@@ -1,4 +1,5 @@
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class StudentTaskManager {
@@ -7,45 +8,66 @@ public class StudentTaskManager {
 
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("==============================");
-        System.out.println("     STUDENT TASK MANAGER");
-        System.out.println("==============================");
+        ArrayList<String> tasks = new ArrayList<>();
 
-        System.out.println("1. Add Task");
-        System.out.println("2. View Tasks");
-        System.out.println("3. Complete Task");
-        System.out.println("4. Delete Task");
-        System.out.println("5. Exit");
+        int choice;
 
-        System.out.print("Enter your choice: ");
+        while (true) {
 
-        int choice = sc.nextInt();
+            System.out.println("\n==============================");
+            System.out.println("     STUDENT TASK MANAGER");
+            System.out.println("==============================");
 
-        switch (choice) {
-            case 1:
-                System.out.println("Add Task selected");
-                break;
+            System.out.println("1. Add Task");
+            System.out.println("2. View Tasks");
+            System.out.println("3. Complete Task");
+            System.out.println("4. Delete Task");
+            System.out.println("5. Exit");
 
-            case 2:
-                System.out.println("View Tasks selected");
-                break;
+            System.out.print("Enter your choice: ");
 
-            case 3:
-                System.out.println("Complete Task selected");
-                break;
+            choice = sc.nextInt();
+            sc.nextLine();
 
-            case 4:
-                System.out.println("Delete Task selected");
-                break;
+            switch (choice) {
 
-            case 5:
-                System.out.println("Thank you for using the application!");
-                break;
+                case 1:
+                    System.out.print("Enter task name: ");
+                    String task = sc.nextLine();
 
-            default:
-                System.out.println("Invalid choice!");
+                    tasks.add(task);
+
+                    System.out.println("Task added successfully!");
+                    break;
+
+                case 2:
+                    System.out.println("\nYour Tasks:");
+
+                    if (tasks.isEmpty()) {
+                        System.out.println("No tasks available.");
+                    } else {
+                        for (int i = 0; i < tasks.size(); i++) {
+                            System.out.println((i + 1) + ". " + tasks.get(i));
+                        }
+                    }
+                    break;
+
+                case 3:
+                    System.out.println("Complete Task feature coming soon!");
+                    break;
+
+                case 4:
+                    System.out.println("Delete Task feature coming soon!");
+                    break;
+
+                case 5:
+                    System.out.println("Thank you for using the application!");
+                    sc.close();
+                    return;
+
+                default:
+                    System.out.println("Invalid choice. Try again!");
+            }
         }
-
-        sc.close();
     }
 }
