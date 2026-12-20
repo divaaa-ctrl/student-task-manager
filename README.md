@@ -64,6 +64,19 @@ This project helped me practise:
 - User input and control structures
 - File handling
 - Reading and writing persistent data
+- ## Application Screenshots
+
+### Main Menu
+![Main Menu](screenshots/main-menu.png)
+
+### Adding Tasks
+![Adding Tasks](screenshots/add-task.png)
+
+### Viewing Tasks
+![Viewing Tasks](screenshots/view-tasks.png)
+
+### Completed Tasks
+![Completed Tasks](screenshots/completed-task.png)
 
 ## Author
 
